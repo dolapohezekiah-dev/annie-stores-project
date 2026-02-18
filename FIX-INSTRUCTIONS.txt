@@ -1,0 +1,154 @@
+═══════════════════════════════════════════════════════════════
+  VERCEL DEPLOYMENT FIX - SIMPLE STEPS
+═══════════════════════════════════════════════════════════════
+
+Follow these steps to fix Vercel deployment issues:
+
+═══════════════════════════════════════════════════════════════
+STEP 1: ADD FILES TO YOUR PROJECT
+═══════════════════════════════════════════════════════════════
+
+I've provided 3 files. Copy them to your project root:
+
+1. craco.config.js     → Copy to project root (same level as package.json)
+2. vercel.json         → Copy to project root
+3. package.json        → REPLACE your existing package.json
+
+Your project structure should look like:
+annie-stores-project/
+├── craco.config.js      ← NEW FILE
+├── vercel.json          ← NEW FILE
+├── package.json         ← REPLACE THIS
+├── public/
+├── src/
+└── ...
+
+═══════════════════════════════════════════════════════════════
+STEP 2: INSTALL CRACO
+═══════════════════════════════════════════════════════════════
+
+Open terminal in your project folder and run:
+
+npm install @craco/craco --save
+
+Wait for installation to complete (30 seconds - 1 minute).
+
+═══════════════════════════════════════════════════════════════
+STEP 3: TEST LOCALLY
+═══════════════════════════════════════════════════════════════
+
+Make sure everything still works:
+
+npm start
+
+If the website opens in your browser and works correctly, proceed!
+If not, there's an error - check the terminal for messages.
+
+═══════════════════════════════════════════════════════════════
+STEP 4: PUSH TO GITHUB
+═══════════════════════════════════════════════════════════════
+
+In the terminal, run these commands:
+
+git add .
+git commit -m "Add Vercel deployment configuration"
+git push origin main
+
+═══════════════════════════════════════════════════════════════
+STEP 5: REDEPLOY ON VERCEL
+═══════════════════════════════════════════════════════════════
+
+Option A: Automatic Re-deployment
+- Vercel should automatically redeploy after you push to GitHub
+- Go to https://vercel.com/
+- Check your project - it should show "Building..."
+- Wait 2-3 minutes
+
+Option B: Manual Re-deployment
+- Go to your project on Vercel
+- Click "Deployments" tab
+- Click "Redeploy" on the latest deployment
+- Or click "Visit" to trigger a new deployment
+
+═══════════════════════════════════════════════════════════════
+WHAT IF IT STILL FAILS?
+═══════════════════════════════════════════════════════════════
+
+If deployment still fails, check these settings on Vercel:
+
+1. Go to your project on Vercel
+2. Click "Settings" tab
+3. Click "General" in the left sidebar
+4. Make sure these settings are correct:
+
+   Framework Preset: Create React App
+   Build Command: npm run build
+   Output Directory: build
+   Install Command: npm install
+
+5. Click "Save" if you changed anything
+6. Go back to "Deployments" and click "Redeploy"
+
+═══════════════════════════════════════════════════════════════
+STILL HAVING ISSUES?
+═══════════════════════════════════════════════════════════════
+
+1. Check Vercel build logs:
+   - Go to your project on Vercel
+   - Click the failed deployment
+   - Click "View Function Logs" or "Build Logs"
+   - Copy the error message
+
+2. Common issues:
+
+   Issue: "Module not found"
+   Fix: Run: npm install --legacy-peer-deps
+        Then push to GitHub again
+
+   Issue: "Command failed"
+   Fix: Delete node_modules folder
+        Run: npm install
+        Push to GitHub again
+
+   Issue: Blank screen after deployment
+   Fix: Check browser console (F12)
+        Look for errors
+
+═══════════════════════════════════════════════════════════════
+ALTERNATIVE: DEPLOY WITHOUT GITHUB
+═══════════════════════════════════════════════════════════════
+
+If GitHub import keeps failing, deploy directly:
+
+1. Build your project locally:
+   npm run build
+
+2. Install Vercel CLI:
+   npm install -g vercel
+
+3. Deploy the build folder:
+   vercel --prod
+
+4. Follow the prompts (press Enter for defaults)
+
+═══════════════════════════════════════════════════════════════
+CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+Before redeploying, verify:
+
+□ craco.config.js exists in project root
+□ vercel.json exists in project root
+□ package.json has been replaced with new version
+□ Ran: npm install @craco/craco --save
+□ Tested locally with: npm start (works!)
+□ Pushed all changes to GitHub
+□ Can see all files on GitHub.com
+
+═══════════════════════════════════════════════════════════════
+
+That's it! Your site should deploy successfully now. 🚀
+
+If you need more detailed help, read VERCEL-FIX-GUIDE.md
+
+═══════════════════════════════════════════════════════════════
